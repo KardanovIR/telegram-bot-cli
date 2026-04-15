@@ -1,0 +1,5 @@
+/tgbot
+*.exe
+*.test
+*.out
+.DS_Store

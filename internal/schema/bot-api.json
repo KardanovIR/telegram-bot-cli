@@ -1,0 +1,483 @@
+{
+  "base_url": "https://api.telegram.org",
+  "methods": [
+    {
+      "name": "getMe",
+      "description": "Returns basic information about the bot as a User object.",
+      "parameters": []
+    },
+    {
+      "name": "logOut",
+      "description": "Log out from the cloud Bot API server before launching your bot locally. Returns True.",
+      "parameters": []
+    },
+    {
+      "name": "close",
+      "description": "Close the bot instance before moving it from one local server to another. Returns True.",
+      "parameters": []
+    },
+    {
+      "name": "getUpdates",
+      "description": "Receive incoming updates using long polling. Returns an Array of Update objects.",
+      "parameters": [
+        {"name": "offset", "type": "integer", "required": false, "description": "Identifier of the first update to be returned"},
+        {"name": "limit", "type": "integer", "required": false, "description": "Limits the number of updates to be retrieved (1-100, default 100)"},
+        {"name": "timeout", "type": "integer", "required": false, "description": "Timeout in seconds for long polling (0 = short polling)"},
+        {"name": "allowed_updates", "type": "array", "required": false, "description": "JSON array of update types to receive, e.g. [\"message\",\"callback_query\"]"}
+      ]
+    },
+    {
+      "name": "setWebhook",
+      "description": "Specify a URL and receive incoming updates via an outgoing webhook. Returns True.",
+      "parameters": [
+        {"name": "url", "type": "string", "required": true, "description": "HTTPS URL to send updates to"},
+        {"name": "certificate", "type": "file", "required": false, "description": "Public key certificate (prefix path with @ to upload)"},
+        {"name": "ip_address", "type": "string", "required": false, "description": "Fixed IP address to use for webhook requests"},
+        {"name": "max_connections", "type": "integer", "required": false, "description": "Max simultaneous HTTPS connections (1-100, default 40)"},
+        {"name": "allowed_updates", "type": "array", "required": false, "description": "JSON array of update types to receive"},
+        {"name": "drop_pending_updates", "type": "boolean", "required": false, "description": "Drop all pending updates"},
+        {"name": "secret_token", "type": "string", "required": false, "description": "Secret token sent in the X-Telegram-Bot-Api-Secret-Token header"}
+      ]
+    },
+    {
+      "name": "deleteWebhook",
+      "description": "Remove webhook integration. Returns True.",
+      "parameters": [
+        {"name": "drop_pending_updates", "type": "boolean", "required": false, "description": "Drop all pending updates"}
+      ]
+    },
+    {
+      "name": "getWebhookInfo",
+      "description": "Get current webhook status. Returns a WebhookInfo object.",
+      "parameters": []
+    },
+    {
+      "name": "sendMessage",
+      "description": "Send a text message. Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Unique chat identifier (integer) or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "text", "type": "string", "required": true, "description": "Message text, 1-4096 chars"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "One of: HTML, Markdown, MarkdownV2"},
+        {"name": "entities", "type": "array", "required": false, "description": "JSON array of MessageEntity for special text entities"},
+        {"name": "link_preview_options", "type": "object", "required": false, "description": "JSON object controlling link preview"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content from forwarding/saving"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters for the message being replied to"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove or ForceReply"}
+      ]
+    },
+    {
+      "name": "forwardMessage",
+      "description": "Forward a message. Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "from_chat_id", "type": "string", "required": true, "description": "Chat id where the original message was sent"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect forwarded content"},
+        {"name": "message_id", "type": "integer", "required": true, "description": "Message identifier in from_chat_id"}
+      ]
+    },
+    {
+      "name": "copyMessage",
+      "description": "Copy a message without a forward link. Returns the MessageId of the sent message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "from_chat_id", "type": "string", "required": true, "description": "Source chat id"},
+        {"name": "message_id", "type": "integer", "required": true, "description": "Source message id"},
+        {"name": "caption", "type": "string", "required": false, "description": "New caption, 0-1024 chars"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "HTML, Markdown, MarkdownV2"},
+        {"name": "caption_entities", "type": "array", "required": false, "description": "JSON array of MessageEntity"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendPhoto",
+      "description": "Send a photo. Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "photo", "type": "file", "required": true, "description": "Photo to send: file_id, HTTPS URL, or @path/to/local/file"},
+        {"name": "caption", "type": "string", "required": false, "description": "Caption, 0-1024 chars"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "HTML, Markdown, MarkdownV2"},
+        {"name": "caption_entities", "type": "array", "required": false, "description": "JSON array of MessageEntity"},
+        {"name": "has_spoiler", "type": "boolean", "required": false, "description": "Cover with spoiler animation"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendAudio",
+      "description": "Send an audio file (MP3, M4A). Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "audio", "type": "file", "required": true, "description": "Audio: file_id, URL, or @path"},
+        {"name": "caption", "type": "string", "required": false, "description": "Caption"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "HTML, Markdown, MarkdownV2"},
+        {"name": "caption_entities", "type": "array", "required": false, "description": "JSON array of MessageEntity"},
+        {"name": "duration", "type": "integer", "required": false, "description": "Duration in seconds"},
+        {"name": "performer", "type": "string", "required": false, "description": "Performer"},
+        {"name": "title", "type": "string", "required": false, "description": "Track title"},
+        {"name": "thumbnail", "type": "file", "required": false, "description": "Thumbnail (@path or URL)"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendDocument",
+      "description": "Send a general file. Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "document", "type": "file", "required": true, "description": "Document: file_id, URL, or @path"},
+        {"name": "thumbnail", "type": "file", "required": false, "description": "Thumbnail"},
+        {"name": "caption", "type": "string", "required": false, "description": "Caption"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "HTML, Markdown, MarkdownV2"},
+        {"name": "caption_entities", "type": "array", "required": false, "description": "JSON array of MessageEntity"},
+        {"name": "disable_content_type_detection", "type": "boolean", "required": false, "description": "Disable auto content-type detection"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendVideo",
+      "description": "Send a video file (MP4). Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "video", "type": "file", "required": true, "description": "Video: file_id, URL, or @path"},
+        {"name": "duration", "type": "integer", "required": false, "description": "Duration in seconds"},
+        {"name": "width", "type": "integer", "required": false, "description": "Width"},
+        {"name": "height", "type": "integer", "required": false, "description": "Height"},
+        {"name": "thumbnail", "type": "file", "required": false, "description": "Thumbnail"},
+        {"name": "caption", "type": "string", "required": false, "description": "Caption"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "HTML, Markdown, MarkdownV2"},
+        {"name": "caption_entities", "type": "array", "required": false, "description": "JSON array of MessageEntity"},
+        {"name": "has_spoiler", "type": "boolean", "required": false, "description": "Cover with spoiler"},
+        {"name": "supports_streaming", "type": "boolean", "required": false, "description": "Video is streamable"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendAnimation",
+      "description": "Send an animation (GIF or H.264/MPEG-4 without sound). Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "animation", "type": "file", "required": true, "description": "Animation: file_id, URL, or @path"},
+        {"name": "duration", "type": "integer", "required": false, "description": "Duration in seconds"},
+        {"name": "width", "type": "integer", "required": false, "description": "Width"},
+        {"name": "height", "type": "integer", "required": false, "description": "Height"},
+        {"name": "thumbnail", "type": "file", "required": false, "description": "Thumbnail"},
+        {"name": "caption", "type": "string", "required": false, "description": "Caption"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "HTML, Markdown, MarkdownV2"},
+        {"name": "caption_entities", "type": "array", "required": false, "description": "JSON array of MessageEntity"},
+        {"name": "has_spoiler", "type": "boolean", "required": false, "description": "Cover with spoiler"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendVoice",
+      "description": "Send a voice message (OGG encoded with OPUS). Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "voice", "type": "file", "required": true, "description": "Voice file: file_id, URL, or @path"},
+        {"name": "caption", "type": "string", "required": false, "description": "Caption"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "HTML, Markdown, MarkdownV2"},
+        {"name": "caption_entities", "type": "array", "required": false, "description": "JSON array of MessageEntity"},
+        {"name": "duration", "type": "integer", "required": false, "description": "Duration in seconds"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendLocation",
+      "description": "Send a point on the map. Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "latitude", "type": "float", "required": true, "description": "Latitude"},
+        {"name": "longitude", "type": "float", "required": true, "description": "Longitude"},
+        {"name": "horizontal_accuracy", "type": "float", "required": false, "description": "Accuracy radius in meters (0-1500)"},
+        {"name": "live_period", "type": "integer", "required": false, "description": "Live location period (60-86400)"},
+        {"name": "heading", "type": "integer", "required": false, "description": "Direction of travel in degrees (1-360)"},
+        {"name": "proximity_alert_radius", "type": "integer", "required": false, "description": "Proximity alert radius in meters (1-100000)"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendPoll",
+      "description": "Send a native poll. Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "question", "type": "string", "required": true, "description": "Poll question, 1-300 chars"},
+        {"name": "options", "type": "array", "required": true, "description": "JSON array of InputPollOption (2-10 options)"},
+        {"name": "is_anonymous", "type": "boolean", "required": false, "description": "Anonymous poll (default true)"},
+        {"name": "type", "type": "string", "required": false, "description": "quiz or regular (default regular)"},
+        {"name": "allows_multiple_answers", "type": "boolean", "required": false, "description": "Multiple answers allowed (regular polls only)"},
+        {"name": "correct_option_id", "type": "integer", "required": false, "description": "0-based correct option id (quiz only, required for quiz)"},
+        {"name": "explanation", "type": "string", "required": false, "description": "Quiz explanation shown after answering"},
+        {"name": "explanation_parse_mode", "type": "string", "required": false, "description": "Parse mode for explanation"},
+        {"name": "open_period", "type": "integer", "required": false, "description": "Open period in seconds (5-600)"},
+        {"name": "close_date", "type": "integer", "required": false, "description": "Unix timestamp to auto-close"},
+        {"name": "is_closed", "type": "boolean", "required": false, "description": "Poll is immediately closed"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendDice",
+      "description": "Send an animated emoji that displays a random value. Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "emoji", "type": "string", "required": false, "description": "Emoji: \uD83C\uDFB2 \uD83C\uDFAF \uD83C\uDFC0 \u26BD \uD83C\uDFB3 \uD83C\uDFB0 (default dice)"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    },
+    {
+      "name": "sendChatAction",
+      "description": "Tell the user the bot is doing something. Returns True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "action", "type": "string", "required": true, "description": "typing, upload_photo, record_video, upload_video, record_voice, upload_voice, upload_document, choose_sticker, find_location, record_video_note, upload_video_note"}
+      ]
+    },
+    {
+      "name": "getFile",
+      "description": "Get basic info about a file to prepare it for downloading. Returns a File object with file_path.",
+      "parameters": [
+        {"name": "file_id", "type": "string", "required": true, "description": "File identifier"}
+      ]
+    },
+    {
+      "name": "editMessageText",
+      "description": "Edit text or game messages. Returns the edited Message or True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": false, "description": "Required if inline_message_id not given: chat id or @channelusername"},
+        {"name": "message_id", "type": "integer", "required": false, "description": "Required if inline_message_id not given: message id"},
+        {"name": "inline_message_id", "type": "string", "required": false, "description": "Required if chat_id and message_id not given: inline message id"},
+        {"name": "text", "type": "string", "required": true, "description": "New text, 1-4096 chars"},
+        {"name": "parse_mode", "type": "string", "required": false, "description": "HTML, Markdown, MarkdownV2"},
+        {"name": "entities", "type": "array", "required": false, "description": "JSON array of MessageEntity"},
+        {"name": "link_preview_options", "type": "object", "required": false, "description": "JSON link preview options"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON InlineKeyboardMarkup"}
+      ]
+    },
+    {
+      "name": "editMessageReplyMarkup",
+      "description": "Edit only the reply markup. Returns the edited Message or True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": false, "description": "Chat id or @channelusername"},
+        {"name": "message_id", "type": "integer", "required": false, "description": "Message id"},
+        {"name": "inline_message_id", "type": "string", "required": false, "description": "Inline message id"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON InlineKeyboardMarkup"}
+      ]
+    },
+    {
+      "name": "deleteMessage",
+      "description": "Delete a message. Returns True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_id", "type": "integer", "required": true, "description": "Message id to delete"}
+      ]
+    },
+    {
+      "name": "deleteMessages",
+      "description": "Delete multiple messages. Returns True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_ids", "type": "array", "required": true, "description": "JSON array of up to 100 message ids"}
+      ]
+    },
+    {
+      "name": "banChatMember",
+      "description": "Ban a user in a group, supergroup or channel. Returns True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "user_id", "type": "integer", "required": true, "description": "Target user id"},
+        {"name": "until_date", "type": "integer", "required": false, "description": "Unix timestamp when ban is lifted (0 or <30s or >366d = forever)"},
+        {"name": "revoke_messages", "type": "boolean", "required": false, "description": "Delete all messages from the user"}
+      ]
+    },
+    {
+      "name": "unbanChatMember",
+      "description": "Unban a previously banned user. Returns True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "user_id", "type": "integer", "required": true, "description": "Target user id"},
+        {"name": "only_if_banned", "type": "boolean", "required": false, "description": "Do nothing if the user is not banned"}
+      ]
+    },
+    {
+      "name": "getChat",
+      "description": "Get up-to-date info about the chat. Returns a ChatFullInfo object.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"}
+      ]
+    },
+    {
+      "name": "getChatAdministrators",
+      "description": "Get a list of administrators in a chat. Returns an Array of ChatMember.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"}
+      ]
+    },
+    {
+      "name": "getChatMemberCount",
+      "description": "Get the number of members in a chat. Returns an integer.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"}
+      ]
+    },
+    {
+      "name": "getChatMember",
+      "description": "Get info about a member of a chat. Returns a ChatMember object.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "user_id", "type": "integer", "required": true, "description": "Target user id"}
+      ]
+    },
+    {
+      "name": "leaveChat",
+      "description": "Leave a group, supergroup, or channel. Returns True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"}
+      ]
+    },
+    {
+      "name": "pinChatMessage",
+      "description": "Add a message to the list of pinned messages. Returns True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_id", "type": "integer", "required": true, "description": "Message id to pin"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "No notification to chat members"}
+      ]
+    },
+    {
+      "name": "unpinChatMessage",
+      "description": "Remove a message from the pinned list. Returns True.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_id", "type": "integer", "required": false, "description": "Specific message id to unpin (default: most recent pin)"}
+      ]
+    },
+    {
+      "name": "answerCallbackQuery",
+      "description": "Send an answer to a callback query from an inline keyboard. Returns True.",
+      "parameters": [
+        {"name": "callback_query_id", "type": "string", "required": true, "description": "Callback query id"},
+        {"name": "text", "type": "string", "required": false, "description": "Text of notification, 0-200 chars"},
+        {"name": "show_alert", "type": "boolean", "required": false, "description": "Show an alert instead of a toast"},
+        {"name": "url", "type": "string", "required": false, "description": "URL to open"},
+        {"name": "cache_time", "type": "integer", "required": false, "description": "Max seconds to cache on client"}
+      ]
+    },
+    {
+      "name": "answerInlineQuery",
+      "description": "Send answers to an inline query. Returns True.",
+      "parameters": [
+        {"name": "inline_query_id", "type": "string", "required": true, "description": "Inline query id"},
+        {"name": "results", "type": "array", "required": true, "description": "JSON array of InlineQueryResult (max 50)"},
+        {"name": "cache_time", "type": "integer", "required": false, "description": "Max cache seconds (default 300)"},
+        {"name": "is_personal", "type": "boolean", "required": false, "description": "Results are user-specific"},
+        {"name": "next_offset", "type": "string", "required": false, "description": "Offset for pagination"},
+        {"name": "button", "type": "object", "required": false, "description": "JSON InlineQueryResultsButton"}
+      ]
+    },
+    {
+      "name": "setMyCommands",
+      "description": "Change the list of the bot's commands. Returns True.",
+      "parameters": [
+        {"name": "commands", "type": "array", "required": true, "description": "JSON array of BotCommand, e.g. [{\"command\":\"start\",\"description\":\"Start\"}]"},
+        {"name": "scope", "type": "object", "required": false, "description": "JSON BotCommandScope"},
+        {"name": "language_code", "type": "string", "required": false, "description": "Two-letter ISO 639-1 language code"}
+      ]
+    },
+    {
+      "name": "getMyCommands",
+      "description": "Get the current list of bot commands. Returns an Array of BotCommand.",
+      "parameters": [
+        {"name": "scope", "type": "object", "required": false, "description": "JSON BotCommandScope"},
+        {"name": "language_code", "type": "string", "required": false, "description": "Two-letter ISO 639-1 language code"}
+      ]
+    },
+    {
+      "name": "deleteMyCommands",
+      "description": "Delete the list of bot commands for a given scope and language. Returns True.",
+      "parameters": [
+        {"name": "scope", "type": "object", "required": false, "description": "JSON BotCommandScope"},
+        {"name": "language_code", "type": "string", "required": false, "description": "Two-letter ISO 639-1 language code"}
+      ]
+    },
+    {
+      "name": "setMyName",
+      "description": "Change the bot's name. Returns True.",
+      "parameters": [
+        {"name": "name", "type": "string", "required": false, "description": "New bot name, 0-64 chars (empty removes)"},
+        {"name": "language_code", "type": "string", "required": false, "description": "Two-letter ISO 639-1 language code"}
+      ]
+    },
+    {
+      "name": "setMyDescription",
+      "description": "Change the bot's description shown on empty chat screen. Returns True.",
+      "parameters": [
+        {"name": "description", "type": "string", "required": false, "description": "New description, 0-512 chars"},
+        {"name": "language_code", "type": "string", "required": false, "description": "Two-letter ISO 639-1 language code"}
+      ]
+    },
+    {
+      "name": "setMyShortDescription",
+      "description": "Change the bot's short description shown on the bot's profile. Returns True.",
+      "parameters": [
+        {"name": "short_description", "type": "string", "required": false, "description": "New short description, 0-120 chars"},
+        {"name": "language_code", "type": "string", "required": false, "description": "Two-letter ISO 639-1 language code"}
+      ]
+    },
+    {
+      "name": "sendSticker",
+      "description": "Send static .WEBP, animated .TGS, or video .WEBM stickers. Returns the sent Message.",
+      "parameters": [
+        {"name": "chat_id", "type": "string", "required": true, "description": "Target chat id or @channelusername"},
+        {"name": "message_thread_id", "type": "integer", "required": false, "description": "Forum topic thread ID"},
+        {"name": "sticker", "type": "file", "required": true, "description": "Sticker: file_id, URL, or @path"},
+        {"name": "emoji", "type": "string", "required": false, "description": "Emoji associated with the sticker"},
+        {"name": "disable_notification", "type": "boolean", "required": false, "description": "Send silently"},
+        {"name": "protect_content", "type": "boolean", "required": false, "description": "Protect content"},
+        {"name": "reply_parameters", "type": "object", "required": false, "description": "JSON ReplyParameters"},
+        {"name": "reply_markup", "type": "object", "required": false, "description": "JSON reply markup"}
+      ]
+    }
+  ]
+}
